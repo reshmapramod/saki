@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Builds & logs
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Uploaded runtime files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
