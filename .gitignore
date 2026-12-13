@@ -20,3 +20,5 @@ backend/uploads/*
 .DS_Store
 Thumbs.db
 .vscode/
+
+*.zip
