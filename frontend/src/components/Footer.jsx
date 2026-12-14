@@ -5,7 +5,7 @@ const col = 'flex flex-col gap-2 text-sm';
 export default function Footer() {
   return (
     <footer className="mt-10 bg-saki-teal-dark text-saki-ivory">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid w-full gap-8 px-2 py-10 sm:grid-cols-2 sm:px-3 lg:grid-cols-4">
         <div className={col}>
           <b className="font-heading text-base">SAKI SUPERMARKET</b>
           <span>Shop Smart... Live Better...</span>

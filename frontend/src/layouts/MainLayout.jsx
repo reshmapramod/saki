@@ -12,9 +12,9 @@ export default function MainLayout() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden">
       <Header categories={categories} />
-      <main className="flex-1">
+      <main className="w-full flex-1 overflow-x-hidden">
         <Outlet context={{ categories }} />
       </main>
       <Footer />
