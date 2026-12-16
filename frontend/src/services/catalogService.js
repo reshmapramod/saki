@@ -22,13 +22,18 @@ export async function getCategories() {
   return data.categories;
 }
 
-// Future API: GET /api/products?category=&q=&sort=&page=&limit=&featured=&discounted=
+// Future API: GET /api/products?category=&q=&sort=&page=&limit=&featured=&discounted=&maxPrice=
+// `category` may hold several slugs separated by commas.
 export async function getProducts({
-  category, q, sort = 'newest', page = 1, limit = 12, featured, discounted,
+  category, q, sort = 'newest', page = 1, limit = 12, featured, discounted, maxPrice,
 } = {}) {
   await delay();
   let list = data.products.filter((p) => p.status === 'active');
-  if (category) list = list.filter((p) => categoryById[p.categoryId]?.slug === category);
+  if (category) {
+    const slugs = String(category).split(',');
+    list = list.filter((p) => slugs.includes(categoryById[p.categoryId]?.slug));
+  }
+  if (maxPrice) list = list.filter((p) => p.sellingPrice <= Number(maxPrice));
   if (q) list = list.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
   if (featured) list = list.filter((p) => p.isFeatured);
   if (discounted) list = list.filter((p) => p.discountPercent > 0);

@@ -5,26 +5,37 @@
 @tailwind utilities;
 
 @layer base {
-  html,
-  body,
-  #root {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-  }
-
   body {
     @apply bg-saki-cream font-sans text-saki-ink;
   }
 }
 
+@layer components {
+  /* Deal cards: 5 full cards plus a peek of the 6th on desktop (gap is 10px) */
+  .deal-card {
+    flex: 0 0 calc((100% - 10px) / 1.25);
+  }
+  @media (min-width: 640px) {
+    .deal-card { flex-basis: calc((100% - 20px) / 2.4); }
+  }
+  @media (min-width: 768px) {
+    .deal-card { flex-basis: calc((100% - 30px) / 3.4); }
+  }
+  @media (min-width: 1024px) {
+    .deal-card { flex-basis: calc((100% - 40px) / 4.4); }
+  }
+  @media (min-width: 1280px) {
+    .deal-card { flex-basis: calc((100% - 50px) / 5.4); }
+  }
+}
+
 @layer utilities {
-  .scrollbar-hidden {
+  /* hides the scrollbar but keeps horizontal scrolling (touch, trackpad, Shift + mouse wheel) */
+  .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
-  .scrollbar-hidden::-webkit-scrollbar {
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 }

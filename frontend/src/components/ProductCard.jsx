@@ -17,7 +17,7 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <article className="flex flex-col gap-2 rounded-xl border border-saki-border bg-saki-ivory p-3">
+    <article className="flex h-full flex-col gap-2 rounded-xl border border-saki-border bg-saki-ivory p-3">
       <Link to={`/product/${product.id}`} className="flex flex-col gap-2">
         <div className="relative grid h-32 place-items-center rounded-lg bg-saki-beige text-saki-slate">
           <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
